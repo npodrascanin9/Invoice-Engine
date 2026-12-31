@@ -41,18 +41,6 @@ public class FobIncotermRuleObligationStrategy :
         decimal amount,
         Dictionary<InvoiceItemTypeCode, Dictionary<(InvoiceSubject From, InvoiceSubject To), decimal>> customIncotermRules = null)
     {
-        var pairs = _map[invoiceItemType];
-
-        var result = new Dictionary<(InvoiceSubject From, InvoiceSubject To), decimal>();
-
-        foreach (var pair in pairs)
-        {
-            var owingAmount = PercentageCalculator.ApplyPercentage(
-                amount, 
-                percentage: pair.Value);
-            result[pair.Key] = owingAmount;
-        }
-
-        return result;
+        return _map[invoiceItemType].ToOwedAmounts(amount);
     }
 }
