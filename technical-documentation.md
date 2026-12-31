@@ -138,7 +138,7 @@ dotnet test InvoiceEngine.API.IntegrationTests
 
 1. Add a value to `Enums/IncotermRule.cs`.
 2. Implement `IIncotermRuleObligationStrategy` in `Features/Invoices/Strategies/`.
-3. Register it in `Features/Invoices/Shared/DependencyInjection.cs`.
+3. Register it in `RegisterInvoiceDependencies` (`Features/Invoices/Shared/DependencyInjection.cs`).
 4. Add unit tests for the new strategy.
 
 No existing strategy or `if`/`switch` logic needs to change.
