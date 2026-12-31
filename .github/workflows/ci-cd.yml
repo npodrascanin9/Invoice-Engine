@@ -27,13 +27,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nuget-
 
-      - name: Restore dependencies (working dir)
-        working-directory: InvoiceEngine.API
-        run: dotnet restore
+      - name: Restore dependencies
+        run: dotnet restore InvoiceEngine.API.sln
 
       - name: Build solution
-        working-directory: InvoiceEngine.API
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build InvoiceEngine.API.sln --configuration Release --no-restore
 
       - name: Run unit tests
         run: dotnet test InvoiceEngine.API.UnitTests/InvoiceEngine.API.UnitTests.csproj --configuration Release --no-build
@@ -44,4 +42,4 @@ jobs:
 
       - name: Publish API (optional)
         if: github.ref == 'refs/heads/main'
-        run: dotnet publish InvoiceEngine.API/InvoiceEngine.API/InvoiceEngine.API.csproj -c Release -o ./publish
+        run: dotnet publish InvoiceEngine.API/InvoiceEngine.API.csproj -c Release -o ./publish

@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\InvoiceEngine.API\InvoiceEngine.API\InvoiceEngine.API.csproj" />
+    <ProjectReference Include="..\InvoiceEngine.API\InvoiceEngine.API.csproj" />
   </ItemGroup>
 
   <ItemGroup>
