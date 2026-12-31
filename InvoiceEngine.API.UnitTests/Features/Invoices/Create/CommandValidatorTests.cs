@@ -123,4 +123,35 @@ public class CreateInvoiceCommandValidatorTests
         result.IsValid.Should()
             .BeTrue();
     }
+
+    [Fact]
+    public void ShouldFail_WhenItemTypeIsNotDefined()
+    {
+        // Arrange
+        var command = new CreateInvoiceCommand(
+            Incoterm: IncotermRule.EXW,
+            IssuedAt: DateOnly.FromDateTime(DateTime.UtcNow),
+            ExpiresAt: DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1)),
+            TransactionStartDate: DateOnly.FromDateTime(DateTime.UtcNow),
+            TransactionEndDate: DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1)),
+            ClientSellerId: 1,
+            ClientBuyerId: 2,
+            Items: new Dictionary<InvoiceItemTypeCode, CreateInvoiceItemDto>
+            {
+                [(InvoiceItemTypeCode)9999] = new CreateInvoiceItemDto(
+                    Amount: 100,
+                    Description: "Valid item")
+            },
+            CustomIncotermRules: null
+        );
+
+        // Act
+        var result = _validator.Validate(command);
+
+        // Assert
+        result.IsValid.Should()
+            .BeFalse();
+        result.Errors.Should()
+            .Contain(e => e.ErrorMessage == "Item type is not supported");
+    }
 }

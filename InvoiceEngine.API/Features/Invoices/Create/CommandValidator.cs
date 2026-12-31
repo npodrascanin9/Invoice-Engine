@@ -34,6 +34,10 @@ public class CreateInvoiceCommandValidator :
         RuleFor(x => x.Items)
             .NotEmpty().WithMessage("At least one item is required");
 
+        RuleForEach(x => x.Items.Keys)
+            .IsInEnum()
+            .WithMessage("Item type is not supported");
+
         RuleForEach(x => x.Items.Values)
             .ChildRules(item =>
             {
