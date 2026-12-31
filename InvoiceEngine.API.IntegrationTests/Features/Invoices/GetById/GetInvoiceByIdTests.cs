@@ -100,6 +100,7 @@ public class GetInvoiceByIdTests :
 
         var foundInvoice = await DbContext
             .Invoices
+            .AsNoTracking()
             .Include(x => x.InvoiceClients)
             .ThenInclude(invoiceClient => invoiceClient.Client)
             .Include(x => x.Items)
